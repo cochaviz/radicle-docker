@@ -1,0 +1,15 @@
+{
+  "nodes": {
+    "requiredApiVersion": "~0.18.0",
+    "defaultHttpdPort": 8080,
+    "defaultLocalHttpdPort": 8080,
+    "defaultHttpdScheme": "http"
+  },
+  "preferredSeeds": [
+    {
+      "hostname": "localhost",
+      "port": 8080,
+      "scheme": "http"
+    }
+  ]
+}

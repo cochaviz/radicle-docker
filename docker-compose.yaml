@@ -1,0 +1,32 @@
+services:
+  node:
+    build:
+      context: ./node
+      dockerfile: Dockerfile
+    container_name: radicle-node
+    restart: unless-stopped
+    ports:
+      - "8776:8776"   # rad p2p
+      - "8080:8080"   # radicle-httpd
+    volumes:
+      - rad_home:/home/seed/.radicle
+    environment:
+      RAD_HOME: /home/seed/.radicle
+      RUST_LOG: info
+      RUST_BACKTRACE: "1"
+
+  explorer:
+    build:
+      context: ./explorer
+      dockerfile: Dockerfile
+    container_name: radicle-explorer
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    volumes:
+      - ./explorer/config.runtime.json:/usr/share/nginx/html/config.json:ro
+    depends_on:
+      - node
+
+volumes:
+  rad_home:
